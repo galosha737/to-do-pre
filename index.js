@@ -58,6 +58,10 @@ function createItem(item) {
     textElement.addEventListener("blur", () => {
         textElement.setAttribute("contenteditable", "false");
 
+        if (!textElement.textContent.trim()) {
+            textElement.textContent = item;
+        }
+
         items = getTasksFromDOM();
         saveTasks(items);
     });
@@ -68,7 +72,7 @@ function createItem(item) {
 
 
 function getTasksFromDOM() {
-    const itemsNamesElements = document.querySelectorAll(".to-do__item-text");
+    const itemsNamesElements = listElement.querySelectorAll(".to-do__item-text");
     const tasks = [];
 
     itemsNamesElements.forEach((itemElement) => {
@@ -85,7 +89,12 @@ function saveTasks(tasks) {
 formElement.addEventListener("submit", (evt) => {
     evt.preventDefault();
 
-    const item = inputElement.value;
+    const item = inputElement.value.trim();
+
+    if (!item) {
+        return;
+    }
+
     const taskElement = createItem(item);
 
     listElement.prepend(taskElement);
