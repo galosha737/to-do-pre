@@ -12,16 +12,22 @@ const formElement = document.querySelector(".to-do__form");
 const inputElement = document.querySelector(".to-do__input");
 
 function loadTasks() {
-	const savedTasks = localStorage.getItem("tasks");
+    const savedTasks = localStorage.getItem("tasks");
 
     if (savedTasks) {
-        return JSON.parse(savedTasks);
+        try {
+            const parsedTasks = JSON.parse(savedTasks);
+
+            if (Array.isArray(parsedTasks)) {
+                return parsedTasks;
+            }
+        } catch (error) {
+            return items;
+        }
     }
 
-	return items
+    return items;
 }
-
-
 
 function createItem(item) {
     const template = document.getElementById("to-do__item-template");
